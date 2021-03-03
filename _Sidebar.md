@@ -23,8 +23,8 @@
 # Getting to know your CNC xPRO V5
 	
 ### Connecting to your CNC xPRO V5
- - [ ] [Wifi guide](Wifi_guide)
- - [ ] [USB guide](USB_guide)
+ - [ ] [Wifi guide](Wifi-guide)
+ - [ ] [USB guide](USB-guide)
 
 <!--### Hooking up your CNC xPRO V5	
 [Front Panel](Front_Panel)
@@ -60,4 +60,4 @@
 
 ### [Troubleshooting](Troubleshooting)	
 
-### [Supported G-Code](Supported_G-Code)
+### [Supported G-Code](Supported-Gcodes)
