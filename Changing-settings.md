@@ -125,6 +125,7 @@ AxisMask settings can be expressed either as a list of axis letters or, for back
 Enum settings have a specified set of allowable values, that can be expressed either as a small integer or a name.
 
 1F = Values used for OneFinity Woodworker configuration
+
 | Full Name                   | GRBL # | Type     | Units           | Default | 1F        | Min  | Max                        | Description                                                   |
 |-----------------------------|--------|----------|-----------------|---------|-----------|------|----------------------------|---------------------------------------------------------------|
 | Stepper/Pulse               | 0      | Int      | usec            | 3       | 4         | 3    | 1000                       | Set the stepper motor pulse time                              |
