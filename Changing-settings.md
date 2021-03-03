@@ -50,7 +50,7 @@ For backwards compatibility, instead of **$_name_** or **$_name_=_value_**, you 
 If there is an entry in the "Grbl Name" column, the command exists in "classic Grbl"; otherwise the command is specific to the xPro V5.
 
 |Long Name|Short Name|Grbl Name|Value|Action|
-| -----|----------|-------|------|-----|
+| --------|----------|---------|-----|------|
 |Help|$|$||Show brief help line|
 |GrblSettings/List|$$|$$||[Show list of GRBL numbered settings and their current values](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#and-xval---view-and-write-grbl-settings) |
 |ExtendedSettings/List|$+|||Show list of extended numbered settings and their current values.  Extended settings include those in classic GRBL plus numbered settings that were introduced prior to the new settings framework|
@@ -87,7 +87,7 @@ The "LocalFS" commands refer to a file system that is implemented in storage tha
 For information about the **Auth** column, see [the Authentication section](#authentication).
 
 |Full Name|Old Name|Auth|Value|Description|
-|-|-|-|-|-|
+|---------|--------|----|-----|-----------|
 |WebUI/Help|ESP|||Show a WebUI help message|
 |WebUI/Help|ESP0|||Show a WebUI help message|
 |WebUI/List|ESP400|User||List all of the ESPxxx commands.  _For program use._|
@@ -123,99 +123,97 @@ Flag settings can be either ON (alternatively 1) or OFF (alternatively 0).
 AxisMask settings can be expressed either as a list of axis letters or, for backwards compatibility, as a numerical sum of bits, where 1 represents the X axis, 2 is Y, 4 is Z, 8 is A, 16 is B, and 32 is C.  For example axes X and Z can be expressed either as s the string **XZ** or as the number 5 (1 + 4). The letter form is easier to remember and type, while the numerical form is backwards compatibility with classic Grbl.  To clear an axis mask, you can send either **$_name_=** (with nothing after the equals sign) or $**_name_=0**.
 
 Enum settings have a specified set of allowable values, that can be expressed either as a small integer or a name.
-
-|Full Name|GRBL #|Type|Units|Default|Min|Max|Description|
-|-|-|-|-|-|-|-|-|
-|Stepper/Pulse|0|Int|usec|3|3|1000|[Set the stepper motor pulse time](#stepperPulse-or-0-–-step-pulse-microseconds)|
-|Stepper/IdleTime|1|Int|msec|250|0|255|[Time before steppers are disabled when idle](#stepperidletime-or-1---step-idle-delay-milliseconds)|
-|Stepper/StepInvert|2|AxisMask||0|||[Axes whose step signals are inverted](#stepperstepinvert-or-2--step-port-invert-mask)|
-|Stepper/DirInvert|3|AxisMask||0|||[Axes whose direction signals are inverted](#stepperdirinvert-or-3--direction-port-invert-mask)|
-|Stepper/EnableInvert|4|Flag||OFF|||[Do not invert (off) or invert (on) all stepper enable signals](#stepperenableinvert-or-4---step-enable-invert-boolean)|
-|Limits/Invert|5|Flag||ON|||[Limit switch active high (off) or low (on)](#limitsinvert-or-5---limit-pins-invert-boolean)|
-|Probe/Invert|6|Flag||OFF|||[Probe switch active high (off) or low (on)](#probeinvert-or-6---probe-pin-invert-boolean)|
-|Report/Status|10|Int||1|0|2|[Fields to include in real-time reports](#reportstatus-or-10---status-report-mask)|
-|GCode/JunctionDeviation|11|Float||0.01|0|10|[Controls motion around sharp corners](#gcodejunctiondeviation-or-11---junction-deviation-mm)|
-|GCode/ArcTolerance|12|Float||0.002|0|1|[Controls accuracy of arc tracing](#arctolerance-or-12--arc-tolerance-mm)|
-|Report/Inches|13|Flag||OFF|||[Report in mm (off) or inches (on)](#reportinches-or-13---report-inches-boolean)|
-|Limits/Soft|20|Flag||OFF|||[Disable (off) or enable (on) soft limits](#limitssoft-or-20---soft-limits-boolean)|
-|Limits/Hard|21|Flag||OFF|||[Disable (off) or enable (on) hard limits](#limitshard-or-21---hard-limits-boolean)|
-|Homing/Enable|22|Flag||OFF|||[Disable (off) or enable (on) homing feature](#homingenable-22---homing-cycle-boolean)|
-|Homing/DirInvert|23|AxisMask||3 (XY)|||[Homing directions for various axes](#homingdirinvert-or-23---homing-dir-invert-mask)|
-|Homing/Feed|24|Float|mm/min|200|0|10000|[Slower rate for homing](#homingfeed-or-24---homing-feed-mmmin)|
-|Homing/Seek|25|Float|mm/min|2000|0|10000|[Faster rate for homing](#homingseek-or-25---homing-seek-mmmin)|
-|Homing/Debounce|26|Float|msec|250|0|10000|[Homing switch debounce time](#homingdebounce-or-26---homing-debounce-milliseconds)|
-|Homing/Pulloff|27|Float|mm|1|0|1000|[Homing pulloff distance](#homingpulloff-or-27---homing-pull-off-mm)|
-|Homing/Squared||AxisMask||0|||[Axes that are squared during homing](#homingsquaring---axes-that-are-squared-during-homing)|
-|Homing/MPos||Float | || | | [Desired Machine Position after homing]()|
-|Homing/Cycle0||AxisMask|||||[Axis homing order]()|
-|Homing/Cycle1||AxisMask|||||[Axis homing order]()|
-|Homing/Cycle2||AxisMask|||||[Axis homing order]()|
-|Homing/Cycle3||AxisMask|||||[Axis homing order]()|
-|Homing/Cycle4||AxisMask|||||[Axis homing order]()|
-|Homing/Cycle5||AxisMask|||||[Axis homing order]()|
-|GCode/MaxS|30|Float|depends|1000|0|100000|[Max value for GCode S word](#gcodemaxs-or-30---max-spindle-speed-rpm)|
-|GCode/MinS|31|Float|depends|0|0|100000|[Minimum value for GCode S word](#gcodemins-or-31---min-spindle-speed-rpm)|
-|GCode/LaserMode|32|Flag||OFF|||[Disable (off) or enable (on) Laser Mode](#gcodelasermode-or-32---laser-mode-boolean)|
-|GCode/Line1|N1|String|||0|255|[First GCode startup line](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#n---view-startup-blocks)|
-|GCode/Line0|N0|String|||0|255|[Second GCode startup line](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Commands#n---view-startup-blocks)|
-|Spindle/PWM/Frequency|33|Float|cycles/sec|5000|0|100000|[Spindle PWM frequency](#spindlepwmfrequency-or-33---spindle-pwm-frequency-extended-setting)|
-|Spindle/PWM/Off|34|Float|percent|0|0|100|[Value to turn spindle off](#spindlepwmoff-or-34---spindle-pwm-off--extended-setting)|
-|Spindle/PWM/Min|35|Float|percent|0|0|100|[Minimum value for running spindle](#spindlepwmmin-or-35---spindle-pwm-min-extended-setting)|
-|Spindle/PWM/Max|36|Float|percent|100|0|100|[Maximum value for running spindle](#spindlepwmmax-or-36---spindle-pwm-max--extended-setting)|
-|Spindle/Enable/Invert | |Flag||Off|||Inverts the spindle enable output|
-|Spindle/PWM/Invert | |Flag||Off|||Inverts the spindle output|
-|Spindle/Enable/OffWithSpeed | |Flag||Off|||Enable will be off at 0 RPM Regardless of M3/M4/M5|
-|Report/StallGuard||AxisMask||0|||List of axes for reporting stallguard status|
-|Spindle/Type||Enum||NONE|||[Spindle type](spindletype---spindle-type)|
-|X/StepsPerMm|100|Float|steps/mm|100|1|100000|[Steps per mm for X axis](#xstepspermm-thru-cstepspermm-or-100-thru-105--xyzabc-stepsmm)|
-|X/MaxRate|110|Float|mm/min|1000|1|100000|[Maximum speed for X axis](#xmaxrate-thru-cmaxrate--or-110-thru-115--xyzabc-max-rate-mmmin)|
-|X/Acceleration|120|Float|mm/sec^2|200|1|100000|[Acceleration for X axis](#xacceleration-thru-cacceleration-or-120-thru-125--xyzabc-acceleration-mmsec2)|
-|X/MaxTravel|130|Float|mm|300|1|100000|[Length of X axis](#xmaxtravel-thru-cmaxtravel-or-130-thru-135--xyzabc-max-travel-distance-mm)|
-|X/Current/Run|140|Float|amperes|0.25|0|20|[Trinamic driver run current for X axis](#xcurrentrun-or-ccurrentrun-140-thru-145--xyzabc--stepper-run-current-extended-settings)|
-|X/Current/Hold|150|Float|amperes|0.125|0.05|20|[Trinamic driver hold current for X axis](#xcurrenthold-thru-ccurrenthold-or-150-thru-155--xyzabc--stepper-idle-current-extended-settings)|
-|X/Microsteps|160|Int|microsteps/step|16|0|256|[Trinamic driver microstepping for X axis](#xmicrosteps-thru-cmicrosteps-or-160-thru-165--xyzabc--microstepping-extended-settings)|
-|X/StallGuard|170|Int|register value|16|-64|63|[Trinamic driver Stallguard setting for X axis](#xstallguard-thru-cstallguard-or-170-thru-175--xyzabc--stall-guard-value-extended-settings)|
-|Y/StepsPerMm|101|Float|steps/mm|100|1|100000|[Steps per mm for Y axis](#xstepspermm-thru-cstepspermm-or-100-thru-105--xyzabc-stepsmm)|
-|Y/MaxRate|111|Float|mm/min|1000|1|100000|[Maximum speed for Y axis](#xmaxrate-thru-cmaxrate--or-110-thru-115--xyzabc-max-rate-mmmin)|
-|Y/Acceleration|121|Float|mm/sec^2|200|1|100000|[Acceleration for Y axis](#xacceleration-thru-cacceleration-or-120-thru-125--xyzabc-acceleration-mmsec2)|
-|Y/MaxTravel|131|Float|mm|300|1|100000|[Length of Y axis](#xmaxtravel-thru-cmaxtravel-or-130-thru-135--xyzabc-max-travel-distance-mm)|
-|Y/Current/Run|141|Float|amperes|0.25|0|20|[Trinamic driver run current for Y axis](#xcurrentrun-or-ccurrentrun-140-thru-145--xyzabc--stepper-run-current-extended-settings)|
-|Y/Current/Hold|151|Float|amperes|0.125|0.05|20|[Trinamic driver hold current for Y axis](#xcurrenthold-thru-ccurrenthold-or-150-thru-155--xyzabc--stepper-idle-current-extended-settings)|
-|Y/Microsteps|161|Int|microsteps/step|16|0|256|[Trinamic driver microstepping for Y axis](#xmicrosteps-thru-cmicrosteps-or-160-thru-165--xyzabc--microstepping-extended-settings)|
-|Y/StallGuard|171|Int|register value|16|-64|63|[Trinamic driver Stallguard setting for Y axis](#xstallguard-thru-cstallguard-or-170-thru-175--xyzabc--stall-guard-value-extended-settings)|
-|Z/StepsPerMm|102|Float|steps/mm|100|1|100000|[Steps per mm for Z axis](#xstepspermm-thru-cstepspermm-or-100-thru-105--xyzabc-stepsmm)|
-|Z/MaxRate|112|Float|mm/min|1000|1|100000|[Maximum speed for Z axis](#xmaxrate-thru-cmaxrate--or-110-thru-115--xyzabc-max-rate-mmmin)|
-|Z/Acceleration|122|Float|mm/sec^2|200|1|100000|[Acceleration for Z axis](#xacceleration-thru-cacceleration-or-120-thru-125--xyzabc-acceleration-mmsec2)|
-|Z/MaxTravel|132|Float|mm|300|1|100000|[Length of Z axis](#xmaxtravel-thru-cmaxtravel-or-130-thru-135--xyzabc-max-travel-distance-mm)|
-|Z/Current/Run|142|Float|amperes|0.25|0|20|[Trinamic driver run current for Z axis](#xcurrentrun-or-ccurrentrun-140-thru-145--xyzabc--stepper-run-current-extended-settings)|
-|Z/Current/Hold|152|Float|amperes|0.125|0.05|20|[Trinamic driver hold current for Z axis](#xcurrenthold-thru-ccurrenthold-or-150-thru-155--xyzabc--stepper-idle-current-extended-settings)|
-|Z/Microsteps|162|Int|microsteps/step|16|0|256|[Trinamic driver microstepping for Z axis](#xmicrosteps-thru-cmicrosteps-or-160-thru-165--xyzabc--microstepping-extended-settings)|
-|Z/StallGuard|172|Int|register value|16|-64|63|[Trinamic driver Stallguard setting for Z axis](#xstallguard-thru-cstallguard-or-170-thru-175--xyzabc--stall-guard-value-extended-settings)|
-|A/StepsPerMm|103|Float|steps/mm|100|1|100000|[Steps per mm for A axis](#xstepspermm-thru-cstepspermm-or-100-thru-105--xyzabc-stepsmm)|
-|A/MaxRate|113|Float|mm/min|1000|1|100000|[Maximum speed for A axis](#xmaxrate-thru-cmaxrate--or-110-thru-115--xyzabc-max-rate-mmmin)|
-|A/Acceleration|123|Float|mm/sec^2|200|1|100000|[Acceleration for A axis](#xacceleration-thru-cacceleration-or-120-thru-125--xyzabc-acceleration-mmsec2)|
-|A/MaxTravel|133|Float|mm|300|1|100000|[Length of A axis](#xmaxtravel-thru-cmaxtravel-or-130-thru-135--xyzabc-max-travel-distance-mm)|
-|A/Current/Run|143|Float|amperes|0.25|0|20|[Trinamic driver run current for A axis](#xcurrentrun-or-ccurrentrun-140-thru-145--xyzabc--stepper-run-current-extended-settings)|
-|A/Current/Hold|153|Float|amperes|0.125|0.05|20|[Trinamic driver hold current for A axis](#xcurrenthold-thru-ccurrenthold-or-150-thru-155--xyzabc--stepper-idle-current-extended-settings)|
-|A/Microsteps|163|Int|microsteps/step|16|0|256|[Trinamic driver microstepping for A axis](#xmicrosteps-thru-cmicrosteps-or-160-thru-165--xyzabc--microstepping-extended-settings)|
-|A/StallGuard|173|Int|register value|16|-64|63|[Trinamic driver Stallguard setting for A axis](#xstallguard-thru-cstallguard-or-170-thru-175--xyzabc--stall-guard-value-extended-settings)|
-|B/StepsPerMm|104|Float|steps/mm|100|1|100000|[Steps per mm for B axis](#xstepspermm-thru-cstepspermm-or-100-thru-105--xyzabc-stepsmm)|
-|B/MaxRate|114|Float|mm/min|1000|1|100000|[Maximum speed for B axis](#xmaxrate-thru-cmaxrate--or-110-thru-115--xyzabc-max-rate-mmmin)|
-|B/Acceleration|124|Float|mm/sec^2|200|1|100000|[Acceleration for B axis](#xacceleration-thru-cacceleration-or-120-thru-125--xyzabc-acceleration-mmsec2)|
-|B/MaxTravel|134|Float|mm|300|1|100000|[Length of B axis](#xmaxtravel-thru-cmaxtravel-or-130-thru-135--xyzabc-max-travel-distance-mm)|
-|B/Current/Run|144|Float|amperes|0.25|0|20|[Trinamic driver run current for B axis](#xcurrentrun-or-ccurrentrun-140-thru-145--xyzabc--stepper-run-current-extended-settings)|
-|B/Current/Hold|154|Float|amperes|0.125|0.05|20|[Trinamic driver hold current for B axis](#xcurrenthold-thru-ccurrenthold-or-150-thru-155--xyzabc--stepper-idle-current-extended-settings)|
-|B/Microsteps|164|Int|microsteps/step|16|0|256|[Trinamic driver microstepping for B axis](#xmicrosteps-thru-cmicrosteps-or-160-thru-165--xyzabc--microstepping-extended-settings)|
-|B/StallGuard|174|Int|register value|16|-64|63|[Trinamic driver Stallguard setting for B axis](#xstallguard-thru-cstallguard-or-170-thru-175--xyzabc--stall-guard-value-extended-settings)|
-|C/StepsPerMm|105|Float|steps/mm|100|1|100000|[Steps per mm for C axis](#xstepspermm-thru-cstepspermm-or-100-thru-105--xyzabc-stepsmm)|
-|C/MaxRate|115|Float|mm/min|1000|1|100000|[Maximum speed for C axis](#xmaxrate-thru-cmaxrate--or-110-thru-115--xyzabc-max-rate-mmmin)|
-|C/Acceleration|125|Float|mm/sec^2|200|1|100000|[Acceleration for C axis](#xacceleration-thru-cacceleration-or-120-thru-125--xyzabc-acceleration-mmsec2)|
-|C/MaxTravel|135|Float|mm|300|1|100000|[Length of C axis](#xmaxtravel-thru-cmaxtravel-or-130-thru-135--xyzabc-max-travel-distance-mm)|
-|C/Current/Run|145|Float|amperes|0.25|0|20|[Trinamic driver run current for C axis](#xcurrentrun-or-ccurrentrun-140-thru-145--xyzabc--stepper-run-current-extended-settings)|
-|C/Current/Hold|155|Float|amperes|0.125|0.05|20|[Trinamic driver hold current for C axis](#xcurrenthold-thru-ccurrenthold-or-150-thru-155--xyzabc--stepper-idle-current-extended-settings)|
-|C/Microsteps|165|Int|microsteps/step|16|0|256|[Trinamic driver microstepping for C axis](#xmicrosteps-thru-cmicrosteps-or-160-thru-165--xyzabc--microstepping-extended-settings)|
-|C/StallGuard|175|Int|register value|16|-64|63|[Trinamic driver Stallguard setting for C axis](#xstallguard-thru-cstallguard-or-170-thru-175--xyzabc--stall-guard-value-extended-settings)|
-
+| Full Name                   | GRBL # | Type     | Units           | Default | OneFinity | Min  | Max                        | Description                                                   |
+|-----------------------------|--------|----------|-----------------|---------|-----------|------|----------------------------|---------------------------------------------------------------|
+| Stepper/Pulse               | 0      | Int      | usec            | 3       | 4         | 3    | 1000                       | Set the stepper motor pulse time                              |
+| Stepper/IdleTime            | 1      | Int      | msec            | 250     | -         | 0    | 255                        | Time before steppers are disabled when idle                   |
+| Stepper/StepInvert          | 2      | AxisMask |                 | 0       | -         |      |                            | Axes whose step signals are inverted                          |
+| Stepper/DirInvert           | 3      | AxisMask |                 | 0       | -         |      |                            | Axes whose direction signals are inverted                     |
+| Stepper/EnableInvert        | 4      | Flag     |                 | OFF     | -         |      |                            | Do not invert (off) or invert (on) all stepper enable signals |
+| Limits/Invert               | 5      | Flag     |                 | ON      | -         |      |                            | Limit switch active high (off) or low (on)                    |
+| Probe/Invert                | 6      | Flag     |                 | OFF     | -         |      |                            | Probe switch active high (off) or low (on)                    |
+| Report/Status               | 10     | Int      |                 | 1       | 1         | 0    | 2                          | Fields to include in real-time reports                        |
+| GCode/JunctionDeviation     | 11     | Float    |                 | 0.01    | -         | 0    | 10                         | Controls motion around sharp corners                          |
+| GCode/ArcTolerance          | 12     | Float    |                 | 0.002   | -         | 0    | 1                          | Controls accuracy of arc tracing                              |
+| Report/Inches               | 13     | Flag     |                 | OFF     | -         |      |                            | Report in mm (off) or inches (on)                             |
+| Limits/Soft                 | 20     | Flag     |                 | OFF     | ON        |      |                            | Disable (off) or enable (on) soft limits                      |
+| Limits/Hard                 | 21     | Flag     |                 | OFF     | -         |      |                            | Disable (off) or enable (on) hard limits                      |
+| Homing/Enable               | 22     | Flag     |                 | OFF     | ON        |      |                            | Disable (off) or enable (on) homing feature                   |
+| Homing/DirInvert            | 23     | AxisMask |                 | 3 (XY)  | -         |      |                            | Homing directions for various axes                            |
+| Homing/Feed                 | 24     | Float    | mm/min          | 200     |           | 0    | 10000                      | Slower rate for homing                                        |
+| Homing/Seek                 | 25     | Float    | mm/min          | 2000    |           | 0    | 10000                      | Faster rate for homing                                        |
+| Homing/Debounce             | 26     | Float    | msec            | 250     |           | 0    | 10000                      | Homing switch debounce time                                   |
+| Homing/Pulloff              | 27     | Float    | mm              | 1       | 2.5       | 0    | 1000                       | Homing pulloff distance                                       |
+| Homing/Squared              |        | AxisMask |                 | 0       |           |      |                            | Axes that are squared during homing                           |
+| Homing/MPos                 |        | Float    |                 |         |           |      |                            | Desired Machine Position after homing                         |
+| Homing/Cycle0               |        | AxisMask |                 |         |           |      |                            | Axis homing order                                             |
+| Homing/Cycle1               |        | AxisMask |                 |         |           |      |                            | Axis homing order                                             |
+| Homing/Cycle2               |        | AxisMask |                 |         |           |      |                            | Axis homing order                                             |
+| Homing/Cycle3               |        | AxisMask |                 |         |           |      |                            | Axis homing order                                             |
+| Homing/Cycle4               |        | AxisMask |                 |         |           |      |                            | Axis homing order                                             |
+| Homing/Cycle5               |        | AxisMask |                 |         |           |      |                            | Axis homing order                                             |
+| GCode/MaxS                  | 30     | Float    | depends         | 1000    | 30000     | 0    | 100000                     | Max value for GCode S word                                    |
+| GCode/MinS                  | 31     | Float    | depends         | 0       | 10000     | 0    | 100000                     | Minimum value for GCode S word                                |
+| GCode/LaserMode             | 32     | Flag     |                 | OFF     | -         |      |                            | Disable (off) or enable (on) Laser Mode                       |
+| GCode/Line1                 | N1     | String   |                 |         |           | 0    | 255                        | First GCode startup line                                      |
+| GCode/Line0                 | N0     | String   |                 |         |           | 0    | 255                        | Second GCode startup line                                     |
+| Spindle/PWM/Frequency       | 33     | Float    | cycles/sec      | 5000    |           | 0    | 100000                     | Spindle PWM frequency                                         |
+| Spindle/PWM/Off             | 34     | Float    | percent         | 0       |           | 0    | 100                        | Value to turn spindle off                                     |
+| Spindle/PWM/Min             | 35     | Float    | percent         | 0       |           | 0    | 100                        | Minimum value for running spindle                             |
+| Spindle/PWM/Max             | 36     | Float    | percent         | 100     |           | 0    | 100                        | Maximum value for running spindle                             |
+| Spindle/Enable/Invert       |        | Flag     |                 | Off     |           |      |                            | Inverts the spindle enable output                             |
+| Spindle/PWM/Invert          |        | Flag     |                 | Off     |           |      | Inverts the spindle output |                                                               |
+| Spindle/Enable/OffWithSpeed |        | Flag     |                 | Off     |           |      |                            | Enable will be off at 0 RPM Regardless of M3/M4/M5            |
+| Report/StallGuard           |        | AxisMask |                 | 0       |           |      |                            | List of axes for reporting stallguard status                  |
+| Spindle/Type                |        | Enum     |                 | NONE    |           |      |                            | Spindle Type                                                  |
+| X/StepsPerMm                | 100    | Float    | steps/mm        | 100     | 160       | 1    | 100000                     | Steps per mm for X axis                                       |
+| X/MaxRate                   | 110    | Float    | mm/min          | 1000    | 12700.00  | 1    | 100000                     | Maximum speed for X axis                                      |
+| X/Acceleration              | 120    | Float    | mm/sec^2        | 200     | 750       | 1    | 100000                     | Acceleration for X axis                                       |
+| X/MaxTravel                 | 130    | Float    | mm              | 300     | 810       | 1    | 100000                     | Length of X axis                                              |
+| X/Current/Run               | 140    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for X axis                        |
+| X/Current/Hold              | 150    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for X axis                       |
+| X/Microsteps                | 160    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for X axis                      |
+| X/StallGuard                | 170    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for X axis                 |
+| Y/StepsPerMm                | 101    | Float    | steps/mm        | 100     | 160       | 1    | 100000                     | Steps per mm for Y axis                                       |
+| Y/MaxRate                   | 111    | Float    | mm/min          | 1000    | 12700.00  | 1    | 100000                     | Maximum speed for Y axis                                      |
+| Y/Acceleration              | 121    | Float    | mm/sec^2        | 200     | 750       | 1    | 100000                     | Acceleration for Y axis                                       |
+| Y/MaxTravel                 | 131    | Float    | mm              | 300     | 810       | 1    | 100000                     | Length of Y axis                                              |
+| Y/Current/Run               | 141    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for Y axis                        |
+| Y/Current/Hold              | 151    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for Y axis                       |
+| Y/Microsteps                | 161    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for Y axis                      |
+| Y/StallGuard                | 171    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for Y axis                 |
+| Z/StepsPerMm                | 102    | Float    | steps/mm        | 100     | 400       | 1    | 100000                     | Steps per mm for Z axis                                       |
+| Z/MaxRate                   | 112    | Float    | mm/min          | 1000    | 5080.00   | 1    | 100000                     | Maximum speed for Z axis                                      |
+| Z/Acceleration              | 122    | Float    | mm/sec^2        | 200     | 750       | 1    | 100000                     | Acceleration for Z axis                                       |
+| Z/MaxTravel                 | 132    | Float    | mm              | 300     | 110       | 1    | 100000                     | Length of Z axis                                              |
+| Z/Current/Run               | 142    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for Z axis                        |
+| Z/Current/Hold              | 152    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for Z axis                       |
+| Z/Microsteps                | 162    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for Z axis                      |
+| Z/StallGuard                | 172    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for Z axis                 |
+| A/StepsPerMm                | 103    | Float    | steps/mm        | 100     | 160       | 1    | 100000                     | Steps per mm for A axis                                       |
+| A/MaxRate                   | 113    | Float    | mm/min          | 1000    | 12700.00  | 1    | 100000                     | Maximum speed for A axis                                      |
+| A/Acceleration              | 123    | Float    | mm/sec^2        | 200     | 750       | 1    | 100000                     | Acceleration for A axis                                       |
+| A/MaxTravel                 | 133    | Float    | mm              | 300     | 810       | 1    | 100000                     | Length of A axis                                              |
+| A/Current/Run               | 143    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for A axis                        |
+| A/Current/Hold              | 153    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for A axis                       |
+| A/Microsteps                | 163    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for A axis                      |
+| A/StallGuard                | 173    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for A axis                 |
+| B/StepsPerMm                | 104    | Float    | steps/mm        | 100     |           | 1    | 100000                     | Steps per mm for B axis                                       |
+| B/MaxRate                   | 114    | Float    | mm/min          | 1000    |           | 1    | 100000                     | Maximum speed for B axis                                      |
+| B/Acceleration              | 124    | Float    | mm/sec^2        | 200     |           | 1    | 100000                     | Acceleration for B axis                                       |
+| B/MaxTravel                 | 134    | Float    | mm              | 300     |           | 1    | 100000                     | Length of B axis                                              |
+| B/Current/Run               | 144    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for B axis                        |
+| B/Current/Hold              | 154    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for B axis                       |
+| B/Microsteps                | 164    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for B axis                      |
+| B/StallGuard                | 174    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for B axis                 |
+| C/StepsPerMm                | 105    | Float    | steps/mm        | 100     |           | 1    | 100000                     | Steps per mm for C axis                                       |
+| C/MaxRate                   | 115    | Float    | mm/min          | 1000    |           | 1    | 100000                     | Maximum speed for C axis                                      |
+| C/Acceleration              | 125    | Float    | mm/sec^2        | 200     |           | 1    | 100000                     | Acceleration for C axis                                       |
+| C/MaxTravel                 | 135    | Float    | mm              | 300     |           | 1    | 100000                     | Length of C axis                                              |
+| C/Current/Run               | 145    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for C axis                        |
+| C/Current/Hold              | 155    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for C axis                       |
+| C/Microsteps                | 165    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for C axis                      |
+| C/StallGuard                | 175    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for C axis                 |
 ### WebUI Settings
 
 WebUI settings configure the way the xPro v5 connects to the network - either by connecting to an external WiFi router (STA - Station - mode), by acting as an access point to which other machines can connect (AP) (**_Recommended_**), or by Bluetooth (BT).  AP mode is primarily used for initial setup, so you can talk to the xPro V5 for the purpose of setting up the Station parameters, if desired.  
@@ -228,7 +226,7 @@ The default values shown below can be changed by modifying the source and recomp
 Some of the settings groups below can be set _en masse_ on a single line with a WebUI Command in the table above - or you can set them individually.
 
 |Full Name|Old Name|Default|Values|Description|
-|-|-|-|-|-|
+|---------|--------|-------|------|-----------|
 |WebUI/UserPassword||user|string|User password|
 |WebUI/AdminPassword||admin|string|Admin password|
 |Radio/Mode|ESP110|AP|NONE or STA or AP or BT|Radio mode|
