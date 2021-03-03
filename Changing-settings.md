@@ -159,7 +159,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 | GCode/LaserMode             | 32     | Flag     |                 | OFF     | -         |      |                            | Disable (off) or enable (on) Laser Mode                       |
 | GCode/Line1                 | N1     | String   |                 |         |           | 0    | 255                        | First GCode startup line                                      |
 | GCode/Line0                 | N0     | String   |                 |         |           | 0    | 255                        | Second GCode startup line                                     |
-| Spindle/PWM/Frequency       | 33     | Float    | cycles/sec      | 5000    |           | 0    | 100000                     | Spindle PWM frequency                                         |
+| Spindle/PWM /Frequency      | 33     | Float    | cycles/sec      | 5000    |           | 0    | 100000                     | Spindle PWM frequency                                         |
 | Spindle/PWM/Off             | 34     | Float    | percent         | 0       |           | 0    | 100                        | Value to turn spindle off                                     |
 | Spindle/PWM/Min             | 35     | Float    | percent         | 0       |           | 0    | 100                        | Minimum value for running spindle                             |
 | Spindle/PWM/Max             | 36     | Float    | percent         | 100     |           | 0    | 100                        | Maximum value for running spindle                             |
