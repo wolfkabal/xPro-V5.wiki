@@ -172,7 +172,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 | X/MaxTravel                 | 130    | Float    | mm              | 300     | 810       | 1    | 100000                     | Length of X axis                                              |
 | X/Current/Run               | 140    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for X axis                        |
 | X/Current/Hold              | 150    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for X axis                       |
-| X/Microsteps                | 160    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for X axis                      |
+| X/Microsteps                | 160    | Int      | microsteps /step | 16      |           | 0    | 256                        | Trinamic driver microstepping for X axis                      |
 | X/StallGuard                | 170    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for X axis                 |
 | Y/StepsPerMm                | 101    | Float    | steps/mm        | 100     | 160       | 1    | 100000                     | Steps per mm for Y axis                                       |
 | Y/MaxRate                   | 111    | Float    | mm/min          | 1000    | 12700.00  | 1    | 100000                     | Maximum speed for Y axis                                      |
@@ -180,7 +180,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 | Y/MaxTravel                 | 131    | Float    | mm              | 300     | 810       | 1    | 100000                     | Length of Y axis                                              |
 | Y/Current/Run               | 141    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for Y axis                        |
 | Y/Current/Hold              | 151    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for Y axis                       |
-| Y/Microsteps                | 161    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for Y axis                      |
+| Y/Microsteps                | 161    | Int      | microsteps /step | 16      |           | 0    | 256                        | Trinamic driver microstepping for Y axis                      |
 | Y/StallGuard                | 171    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for Y axis                 |
 | Z/StepsPerMm                | 102    | Float    | steps/mm        | 100     | 400       | 1    | 100000                     | Steps per mm for Z axis                                       |
 | Z/MaxRate                   | 112    | Float    | mm/min          | 1000    | 5080.00   | 1    | 100000                     | Maximum speed for Z axis                                      |
@@ -188,7 +188,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 | Z/MaxTravel                 | 132    | Float    | mm              | 300     | 110       | 1    | 100000                     | Length of Z axis                                              |
 | Z/Current/Run               | 142    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for Z axis                        |
 | Z/Current/Hold              | 152    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for Z axis                       |
-| Z/Microsteps                | 162    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for Z axis                      |
+| Z/Microsteps                | 162    | Int      | microsteps /step | 16      |           | 0    | 256                        | Trinamic driver microstepping for Z axis                      |
 | Z/StallGuard                | 172    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for Z axis                 |
 | A/StepsPerMm                | 103    | Float    | steps/mm        | 100     | 160       | 1    | 100000                     | Steps per mm for A axis                                       |
 | A/MaxRate                   | 113    | Float    | mm/min          | 1000    | 12700.00  | 1    | 100000                     | Maximum speed for A axis                                      |
@@ -196,7 +196,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 | A/MaxTravel                 | 133    | Float    | mm              | 300     | 810       | 1    | 100000                     | Length of A axis                                              |
 | A/Current/Run               | 143    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for A axis                        |
 | A/Current/Hold              | 153    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for A axis                       |
-| A/Microsteps                | 163    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for A axis                      |
+| A/Microsteps                | 163    | Int      | microsteps /step | 16      |           | 0    | 256                        | Trinamic driver microstepping for A axis                      |
 | A/StallGuard                | 173    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for A axis                 |
 | B/StepsPerMm                | 104    | Float    | steps/mm        | 100     |           | 1    | 100000                     | Steps per mm for B axis                                       |
 | B/MaxRate                   | 114    | Float    | mm/min          | 1000    |           | 1    | 100000                     | Maximum speed for B axis                                      |
@@ -204,7 +204,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 | B/MaxTravel                 | 134    | Float    | mm              | 300     |           | 1    | 100000                     | Length of B axis                                              |
 | B/Current/Run               | 144    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for B axis                        |
 | B/Current/Hold              | 154    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for B axis                       |
-| B/Microsteps                | 164    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for B axis                      |
+| B/Microsteps                | 164    | Int      | microsteps /step | 16      |           | 0    | 256                        | Trinamic driver microstepping for B axis                      |
 | B/StallGuard                | 174    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for B axis                 |
 | C/StepsPerMm                | 105    | Float    | steps/mm        | 100     |           | 1    | 100000                     | Steps per mm for C axis                                       |
 | C/MaxRate                   | 115    | Float    | mm/min          | 1000    |           | 1    | 100000                     | Maximum speed for C axis                                      |
@@ -212,7 +212,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 | C/MaxTravel                 | 135    | Float    | mm              | 300     |           | 1    | 100000                     | Length of C axis                                              |
 | C/Current/Run               | 145    | Float    | amperes         | 0.25    |           | 0    | 20                         | Trinamic driver run current for C axis                        |
 | C/Current/Hold              | 155    | Float    | amperes         | 0.125   |           | 0.05 | 20                         | Trinamic driver hold current for C axis                       |
-| C/Microsteps                | 165    | Int      | microsteps/step | 16      |           | 0    | 256                        | Trinamic driver microstepping for C axis                      |
+| C/Microsteps                | 165    | Int      | microsteps /step | 16      |           | 0    | 256                        | Trinamic driver microstepping for C axis                      |
 | C/StallGuard                | 175    | Int      | register value  | 16      |           | -64  | 63                         | Trinamic driver Stallguard setting for C axis                 |
 ### WebUI Settings
 
