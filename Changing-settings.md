@@ -135,7 +135,7 @@ Enum settings have a specified set of allowable values, that can be expressed ei
 | Limits/Invert               | 5      | Flag     |                 | ON      | -         |      |                            | Limit switch active high (off) or low (on)                    |
 | Probe/Invert                | 6      | Flag     |                 | OFF     | -         |      |                            | Probe switch active high (off) or low (on)                    |
 | Report/Status               | 10     | Int      |                 | 1       | 1         | 0    | 2                          | Fields to include in real-time reports                        |
-| GCode/JunctionDeviation     | 11     | Float    |                 | 0.01    | -         | 0    | 10                         | Controls motion around sharp corners                          |
+| GCode /JunctionDeviation    | 11     | Float    |                 | 0.01    | -         | 0    | 10                         | Controls motion around sharp corners                          |
 | GCode/ArcTolerance          | 12     | Float    |                 | 0.002   | -         | 0    | 1                          | Controls accuracy of arc tracing                              |
 | Report/Inches               | 13     | Flag     |                 | OFF     | -         |      |                            | Report in mm (off) or inches (on)                             |
 | Limits/Soft                 | 20     | Flag     |                 | OFF     | ON        |      |                            | Disable (off) or enable (on) soft limits                      |
